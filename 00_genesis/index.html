@@ -11,6 +11,31 @@
     <title>GENESIS | Chain2025 | CoreCraft Genesis</title>
 
     <style>
+        .genesis-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: #38bdf8;
+    border: 1px solid #192331;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.genesis-back-link:hover {
+    color: #ffffff;
+    border-color: #38bdf8;
+    background: #0b1119;
+}
+
+.genesis-back-link:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
         :root {
             --background: #07121c;
             --surface: #102532;
@@ -316,18 +341,22 @@
             </button>
 
             <nav
-                class="main-nav"
-                id="main-navigation"
-                aria-label="Hauptnavigation">
+    class="main-nav"
+    id="main-navigation"
+    aria-label="Hauptnavigation">
 
-                <a href="#bereiche">Bereiche</a>
-                <a href="./origin/">Origin</a>
-                <a href="./integrity/">Integrity</a>
-                <a href="./provenance/">Provenance</a>
-                <a href="./network/">Network</a>
-                <a href="./witness/">Witness</a>
+    <a href="https://manifest.corecraftgenesis.ch/">
+        &larr; Zur Hauptseite
+    </a>
 
-            </nav>
+    <a href="#bereiche">Bereiche</a>
+    <a href="./origin/">Origin</a>
+    <a href="./integrity/">Integrity</a>
+    <a href="./provenance/">Provenance</a>
+    <a href="./network/">Network</a>
+    <a href="./witness/">Witness</a>
+
+</nav>
 
         </div>
 
