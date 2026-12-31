@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commodity Registry | Commodity Matrix | CoreCraft Genesis</title>
+
+<style>
+:root {
+    --bg: #07121c;
+    --surface: #102532;
+    --border: #294455;
+    --cyan: #7de8ff;
+    --text: #e8f3fa;
+    --muted: #b9cfdb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+main {
+    padding: 70px 0;
+}
+
+.label {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.1;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 800px;
+}
+
+.panel {
+    margin-top: 30px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+.status {
+    margin-top: 40px;
+    padding: 20px;
+    border-left: 3px solid var(--cyan);
+    background: var(--surface);
+    color: var(--muted);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+    main {
+        padding: 45px 0;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav aria-label="Hauptnavigation">
+<a href="/">Zur Hauptseite</a>
+<a href="../">Zur Commodity Matrix</a>
+<a href="../classification/">Classification</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+
+<div class="label">
+CHAIN2025 / COMMODITY MATRIX / CM / 06
+</div>
+
+<h1>Commodity Registry</h1>
+
+<p class="lead">
+Ein konzeptionelles Register zur strukturierten Dokumentation von Ressourcen, Forschungsstatus, Herkunft und Referenzinformationen.
+</p>
+
+<section class="panel">
+<h2>Beispiele und Forschungsbereiche</h2>
+<ul>
+<li>Eindeutige Ressourcenkennung</li>
+<li>Ressourcentyp und Klassifikation</li>
+<li>Forschungsstatus</li>
+<li>Quellen- und Versionsreferenzen</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>Forschungsfragen</h2>
+<ul>
+<li>Welche Pflichtfelder benoetigt ein Registereintrag?</li>
+<li>Wie werden Versionen nachvollziehbar dokumentiert?</li>
+<li>Wie koennen Nachweise unabhaengig geprueft werden?</li>
+</ul>
+</section>
+
+<section class="status">
+<strong>Research Definition</strong>
+<p>
+Diese Seite beschreibt eine Forschungsarchitektur.
+Sie stellt keine abgeschlossene technische,
+wirtschaftliche oder rechtliche Verifikation dar.
+</p>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+CoreCraft Genesis / Chain2025 /
+Commodity Matrix / Research Definition
+</div>
+</footer>
+
+</body>
+</html>
