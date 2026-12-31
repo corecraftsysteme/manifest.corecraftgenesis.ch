@@ -11,31 +11,6 @@
     <title>GENESIS | Chain2025 | CoreCraft Genesis</title>
 
     <style>
-        .genesis-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    color: #38bdf8;
-    border: 1px solid #192331;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.2s ease;
-}
-
-.genesis-back-link:hover {
-    color: #ffffff;
-    border-color: #38bdf8;
-    background: #0b1119;
-}
-
-.genesis-back-link:focus-visible {
-    outline: 2px solid #38bdf8;
-    outline-offset: 3px;
-}
-
         :root {
             --background: #07121c;
             --surface: #102532;
@@ -126,6 +101,35 @@
             color: var(--cyan);
         }
 
+        /* BACK LINK */
+
+        .main-nav .genesis-back-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 16px;
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition:
+                color 0.2s ease,
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .main-nav .genesis-back-link:hover {
+            color: #ffffff;
+            border-color: var(--cyan);
+            background: #0b1119;
+        }
+
+        .main-nav .genesis-back-link:focus-visible {
+            outline: 3px solid var(--cyan);
+            outline-offset: 4px;
+        }
+
         .menu-button {
             display: none;
             background: var(--surface);
@@ -192,13 +196,11 @@
             padding: 30px;
             border: 1px solid var(--border);
             border-radius: 16px;
-
             background: linear-gradient(
                 145deg,
                 var(--surface-light),
                 var(--surface)
             );
-
             transition:
                 transform 0.2s,
                 border-color 0.2s;
@@ -291,6 +293,11 @@
                 border-bottom: 1px solid var(--border);
             }
 
+            .main-nav .genesis-back-link {
+                justify-content: center;
+                padding: 12px 16px;
+            }
+
             .hero {
                 padding: 55px 0 45px;
             }
@@ -310,7 +317,8 @@
                 scroll-behavior: auto;
             }
 
-            .genesis-card {
+            .genesis-card,
+            .main-nav .genesis-back-link {
                 transition: none;
             }
         }
@@ -341,22 +349,22 @@
             </button>
 
             <nav
-    class="main-nav"
-    id="main-navigation"
-    aria-label="Hauptnavigation">
+                class="main-nav"
+                id="main-navigation"
+                aria-label="Hauptnavigation">
 
-    <a href="https://manifest.corecraftgenesis.ch/">
-        &larr; Zur Hauptseite
-    </a>
+                <a href="/" class="genesis-back-link">
+                    &larr; Zur Hauptseite
+                </a>
 
-    <a href="#bereiche">Bereiche</a>
-    <a href="./origin/">Origin</a>
-    <a href="./integrity/">Integrity</a>
-    <a href="./provenance/">Provenance</a>
-    <a href="./network/">Network</a>
-    <a href="./witness/">Witness</a>
+                <a href="#bereiche">Bereiche</a>
+                <a href="./origin/">Origin</a>
+                <a href="./integrity/">Integrity</a>
+                <a href="./provenance/">Provenance</a>
+                <a href="./network/">Network</a>
+                <a href="./witness/">Witness</a>
 
-</nav>
+            </nav>
 
         </div>
 
