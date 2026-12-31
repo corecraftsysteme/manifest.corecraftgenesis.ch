@@ -1,4 +1,5 @@
----
+\---
+
 layout: default
 title: "Version Registry"
 ---
@@ -25,6 +26,7 @@ Technical specification and research documentation for **Version Registry**.
 
 [00 GENESIS](../../)
 
----
+\---
 
 **CoreCraft Genesis / Chain2025**
+
