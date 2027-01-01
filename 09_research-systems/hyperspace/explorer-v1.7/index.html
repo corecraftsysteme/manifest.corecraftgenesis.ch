@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoreCraft Hyperspace | Earth Explorer</title>
@@ -56,6 +56,80 @@ button {
  }
 }
 </script>
+<style id="hyp-public-ui-layout-fix2">
+/* HYP-02 PUBLIC-01C-01 FIX2
+   Layout only. Simulation logic unchanged.
+*/
+/* Earth rotation */
+#hyp-speed-panel {
+    position: fixed !important;
+    top: 90px !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 120 !important;
+    width: 180px !important;
+    box-sizing: border-box !important;
+}
+/* Moon orbital geometry */
+#hyp-moon-panel {
+    position: fixed !important;
+    top: 260px !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 120 !important;
+    width: 180px !important;
+    box-sizing: border-box !important;
+}
+/* Orbital objects */
+#orbital-objects-panel {
+    position: fixed !important;
+    top: 440px !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 110 !important;
+    width: 290px !important;
+    max-height: calc(100vh - 460px) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+/* Moon explorer */
+#moon-panel {
+    position: fixed !important;
+    right: 325px !important;
+    bottom: 20px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 100 !important;
+}
+/* Public notice */
+#hyp-public-notice {
+    z-index: 200 !important;
+}
+/* Smaller screens */
+@media (max-width: 900px) {
+    #hyp-speed-panel {
+        top: 80px !important;
+        right: 10px !important;
+    }
+    #hyp-moon-panel {
+        top: 245px !important;
+        right: 10px !important;
+    }
+    #orbital-objects-panel {
+        top: 425px !important;
+        right: 10px !important;
+        width: 260px !important;
+        max-height: 220px !important;
+    }
+    #moon-panel {
+        right: 280px !important;
+        bottom: 15px !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -66,6 +140,13 @@ button {
 </header>
 
 <canvas id="earth"></canvas>
+<style>#hyp-axis-panel{position:fixed;top:92px;left:18px;z-index:70;background:#071b30ed;border:1px solid #3679a0;border-radius:9px;padding:12px;color:#c9edff;font:12px Segoe UI,Arial,sans-serif}#hyp-axis-panel label{display:block;margin:7px 0}#hyp-axis-panel input{accent-color:#2de5e5}</style>
+<div id="hyp-axis-panel"><strong>HYP-02 · ERDORIENTIERUNG</strong><label><input id="hyp-axis-show" type="checkbox" checked> Erdachse (Gold)</label><label><input id="hyp-equator-show" type="checkbox" checked> Äquator (Türkis)</label><label>
+    <input id="hyp-ecliptic-show" type="checkbox" checked>
+    Ekliptikebene (Blau)
+</label>
+<small>Visuelle Referenz · Sandbox</small></div>
+
 
 <div class="panel">
 <p>Interaktive Erde | Drehen und Zoomen</p>
@@ -168,7 +249,11 @@ const earth = new THREE.Mesh(
  new THREE.SphereGeometry(1, 96, 64),
  material
 );
-scene.add(earth);
+const hypTiltedEarth = new THREE.Group();
+scene.add(hypTiltedEarth);
+hypTiltedEarth.add(earth);
+hypTiltedEarth.rotation.z =
+    THREE.MathUtils.degToRad(23.44);
 
 new THREE.TextureLoader().load(
  'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
@@ -616,7 +701,13 @@ let moonAngle = 0;
 let moonRunning = true;
 
 // Accelerated simulation, not real orbital time.
-const moonAngularSpeed = 0.035;
+// HYP-02 AXIS-10A
+// Mean sidereal lunar orbital period
+const moonOrbitalPeriodDays = 27.321661;
+const moonOrbitalPeriodSeconds =
+    moonOrbitalPeriodDays * 86400;
+const moonAngularSpeed =
+    (2 * Math.PI) / moonOrbitalPeriodSeconds;
 
 function updateMoon(delta) {
 
@@ -633,7 +724,7 @@ function updateMoon(delta) {
     );
 
     // Approximate synchronous rotation.
-    moon.rotation.y = moonAngle;
+    moon.rotation.y = -moonAngle;
 }
 
 // Initial position.
@@ -1092,15 +1183,263 @@ window.addEventListener('resize', () => {
  renderer.setSize(innerWidth, innerHeight);
 });
 
+
+// HYP-02 AXIS TEST: only two line objects, no changes to Earth mesh or renderer.
+const hypEarthOrientation = new THREE.Group();
+scene.add(hypEarthOrientation);
+const hypAxisPoints = [new THREE.Vector3(0,-1.5,0),new THREE.Vector3(0,1.5,0)];
+const hypEarthAxis = new THREE.Line(
+ new THREE.BufferGeometry().setFromPoints(hypAxisPoints),
+ new THREE.LineBasicMaterial({color:0xffd166,transparent:true,opacity:.9})
+);
+hypEarthOrientation.add(hypEarthAxis);
+const hypEquatorPoints=[];
+for(let i=0;i<256;i++){const a=2*Math.PI*i/256;hypEquatorPoints.push(new THREE.Vector3(1.015*Math.cos(a),0,1.015*Math.sin(a)));}
+const hypEquator = new THREE.LineLoop(
+ new THREE.BufferGeometry().setFromPoints(hypEquatorPoints),
+ new THREE.LineBasicMaterial({color:0x00e5ff,transparent:true,opacity:.85})
+);
+hypEarthOrientation.add(hypEquator);
+document.getElementById('hyp-axis-show').addEventListener('change',e=>{hypEarthAxis.visible=e.target.checked});
+document.getElementById('hyp-equator-show').addEventListener('change',e=>{hypEquator.visible=e.target.checked});
+
+// ==========================================================
+// HYP-02 AXIS-05
+// EARTH TILT RECOVERY
+// ==========================================================
+const hypTilt = THREE.MathUtils.degToRad(23.44);
+// Bestehende Erdachse und Äquator gemeinsam neigen.
+hypEarthOrientation.rotation.z = hypTilt;
+// Waagerechte Ekliptikebene direkt in der Szene.
+const hypEclipticGroup = new THREE.Group();
+scene.add(hypEclipticGroup);
+const hypEclipticPlane = new THREE.Mesh(
+    new THREE.CircleGeometry(1.8, 192),
+    new THREE.MeshBasicMaterial({
+        color: 0x2578ff,
+        transparent: true,
+        opacity: 0.12,
+        side: THREE.DoubleSide,
+        depthWrite: false
+    })
+);
+hypEclipticPlane.rotation.x = -Math.PI / 2;
+hypEclipticGroup.add(hypEclipticPlane);
+// Blauer Rand der Ekliptikebene.
+const hypEclipticPoints = [];
+for (let i = 0; i < 192; i++) {
+    const angle = 2 * Math.PI * i / 192;
+    hypEclipticPoints.push(
+        new THREE.Vector3(
+            1.8 * Math.cos(angle),
+            0,
+            1.8 * Math.sin(angle)
+        )
+    );
+}
+const hypEclipticEdge = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(
+        hypEclipticPoints
+    ),
+    new THREE.LineBasicMaterial({
+        color: 0x4da6ff,
+        transparent: true,
+        opacity: 0.9
+    })
+);
+hypEclipticGroup.add(hypEclipticEdge);
+// Ein- und Ausschalten.
+document.getElementById(
+    'hyp-ecliptic-show'
+).addEventListener('change', function(event) {
+    hypEclipticGroup.visible = event.target.checked;
+});
+// ==========================================================
+// END AXIS-05
+// ==========================================================
+// ==========================================================
+// HYP-02 AXIS-07
+// DYNAMIC EARTH ROTATION VALIDATION
+// ==========================================================
+
+// ==========================================================
+// ==========================================================
+// HYP-02 AXIS-08A
+// EARTH ROTATION SPEED MULTIPLIER
+// ==========================================================
+let hypEarthSpeedMultiplier = 1;
+const hypSpeedSelect =
+    document.getElementById('hyp-speed-select');
+const hypSpeedStatus =
+    document.getElementById('hyp-speed-status');
+hypSpeedSelect.addEventListener('change', function() {
+    const selectedSpeed = Number(this.value);
+    const allowedSpeeds = [
+        1,
+        10,
+        100,
+        1000,
+        10000
+    ];
+    if (!allowedSpeeds.includes(selectedSpeed)) {
+        return;
+    }
+    hypEarthSpeedMultiplier = selectedSpeed;
+    hypSpeedStatus.textContent =
+        'SPEED: ' + selectedSpeed + 'x';
+    console.log(
+        '[AXIS-08A SPEED]',
+        hypEarthSpeedMultiplier
+    );
+});
+// ==========================================================
+// END AXIS-08A
+// ==========================================================
+// ==========================================================
+// HYP-02 AXIS-09
+// EARTH-MOON ORBITAL GEOMETRY
+// ==========================================================
+// Simplified visualization.
+// Not a validated lunar ephemeris.
+const hypMoonInclination =
+    THREE.MathUtils.degToRad(5.15);
+let hypMoonSpeedMultiplier = 1;
+// ----------------------------------------------------------
+// MOON ORBIT INCLINATION
+// ----------------------------------------------------------
+// The existing moon orbit lies in the XZ plane.
+// Rotate the entire moon system around X.
+//
+// This is a simplified fixed-node orbit model.
+moonSystem.rotation.x = hypMoonInclination;
+// Keep the visible orbit line aligned with the Moon system.
+// Avoid applying the inclination twice.
+if (moonOrbitLine.parent === scene) {
+    moonOrbitLine.rotation.x = hypMoonInclination;
+} else if (moonOrbitLine.parent === moonSystem) {
+    moonOrbitLine.rotation.x = 0;
+} else {
+    console.warn(
+        '[AXIS-09] Moon orbit parent requires inspection'
+    );
+}
+// ----------------------------------------------------------
+// MOON ROTATION AXIS
+// ----------------------------------------------------------
+const hypMoonAxisGeometry =
+    new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, -0.28, 0),
+        new THREE.Vector3(0,  0.28, 0)
+    ]);
+const hypMoonAxisMaterial =
+    new THREE.LineBasicMaterial({
+        color: 0xd6b8ff,
+        transparent: true,
+        opacity: 0.95
+    });
+const hypMoonAxis = new THREE.Line(
+    hypMoonAxisGeometry,
+    hypMoonAxisMaterial
+);
+// Attach to the Moon itself.
+// Its position follows the existing Moon automatically.
+moon.add(hypMoonAxis);
+// ----------------------------------------------------------
+// MOON SPEED CONTROL
+// ----------------------------------------------------------
+const hypMoonSpeedSelect =
+    document.getElementById('hyp-moon-speed');
+const hypMoonStatus =
+    document.getElementById('hyp-moon-status');
+hypMoonSpeedSelect.addEventListener(
+    'change',
+    function() {
+        const value = Number(this.value);
+        if (![1, 10, 100, 1000].includes(value)) {
+            return;
+        }
+        hypMoonSpeedMultiplier = value;
+        hypMoonStatus.textContent =
+            'MOON SPEED: ' + value + 'x';
+    }
+);
+// ----------------------------------------------------------
+// VISIBILITY CONTROLS
+// ----------------------------------------------------------
+document.getElementById(
+    'hyp-moon-axis-toggle'
+).addEventListener('change', function(event) {
+    hypMoonAxis.visible = event.target.checked;
+});
+document.getElementById(
+    'hyp-moon-orbit-toggle'
+).addEventListener('change', function(event) {
+    moonOrbitLine.visible = event.target.checked;
+});
+// ----------------------------------------------------------
+// GEOMETRY CHECK
+// ----------------------------------------------------------
+const hypMoonOrbitNormal = new THREE.Vector3(0, 1, 0)
+    .applyQuaternion(moonSystem.quaternion)
+    .normalize();
+const hypMoonMeasuredInclination =
+    THREE.MathUtils.radToDeg(
+        hypMoonOrbitNormal.angleTo(
+            new THREE.Vector3(0, 1, 0)
+        )
+    );
+if (
+    Math.abs(hypMoonMeasuredInclination - 5.15) > 1e-8
+) {
+    throw new Error(
+        'AXIS-09: Moon inclination mismatch'
+    );
+}
+console.log(
+    '[AXIS-09 MOON INCLINATION]',
+    hypMoonMeasuredInclination
+);
+// ==========================================================
+// END AXIS-09
+// ==========================================================
+// ==========================================================
+// HYP-02 AXIS-10
+// SYNCHRONOUS MOON ROTATION DIAGNOSTIC
+// ==========================================================
+
+// ==========================================================
+// ==========================================================
+// HYP-02 AXIS-11
+// MOON EARTH-FACING ORIENTATION VALIDATION
+//
+// DIAGNOSTIC ONLY
+// NO CHANGES TO MOON ORBIT OR SPIN
+// ==========================================================
+
+// ==========================================================
 let previous = performance.now();
 
 function animate(now) {
  requestAnimationFrame(animate);
  const delta = Math.min((now - previous) / 1000, 0.1);
  previous = now;
- if (rotating) earth.rotation.y += delta * 0.08;
+ if (rotating) {
+    // HYP-02 AXIS-08
+    // Mean sidereal Earth rotation
+    // Period: 86164.0905 seconds
+    const hypSiderealPeriod = 86164.0905;
+    const hypSiderealAngularVelocity =
+        (2 * Math.PI) / hypSiderealPeriod;
+    earth.rotation.y +=
+        delta *
+        hypSiderealAngularVelocity *
+        hypEarthSpeedMultiplier;
+}
+ 
  updateDemoSatellites(delta);
- updateMoon(delta);
+ updateMoon(delta * hypMoonSpeedMultiplier);
+
+
 updateISS(delta);
 updateAsteroids(delta);
  controls.update();
@@ -1849,5 +2188,107 @@ requestAnimationFrame(animate);
 
 })();
 </script>
+<div id="hyp-speed-panel" style="
+    position:fixed;
+    top:110px;
+    right:20px;
+    z-index:100;
+    padding:14px;
+    background:rgba(4,20,38,.94);
+    border:1px solid #3284aa;
+    border-radius:8px;
+    color:#bdeaff;
+    font:12px Consolas,monospace;
+">
+    <strong>EARTH ROTATION SPEED</strong>
+    <div style="margin-top:10px">
+        <select id="hyp-speed-select" style="
+            background:#102e49;
+            color:white;
+            border:1px solid #3284aa;
+            padding:8px;
+            border-radius:5px;
+        ">
+            <option value="1">1x REAL TIME</option>
+            <option value="10">10x</option>
+            <option value="100">100x</option>
+            <option value="1000">1000x</option>
+            <option value="10000">10000x TEST</option>
+        </select>
+    </div>
+    <p id="hyp-speed-status"
+       style="color:#80ddff;margin-top:10px">
+        SPEED: 1x
+    </p>
+</div>
+<div id="hyp-moon-panel" style="
+    position:fixed;
+    top:310px;
+    right:20px;
+    z-index:105;
+    padding:14px;
+    background:rgba(4,20,38,.94);
+    border:1px solid #6b82b8;
+    border-radius:8px;
+    color:#d9e5ff;
+    font:12px Consolas,monospace;
+    max-width:260px;
+">
+    <strong>MOON ORBITAL GEOMETRY</strong>
+    <p>Orbit inclination: 5.15 deg</p>
+    <label>
+        Moon speed:
+        <select id="hyp-moon-speed">
+            <option value="1">1x</option>
+            <option value="10">10x</option>
+            <option value="100">100x</option>
+            <option value="1000">1000x</option>
+        </select>
+    </label>
+    <p>
+        <label>
+            <input
+                id="hyp-moon-axis-toggle"
+                type="checkbox"
+                checked
+            >
+            Moon axis
+        </label>
+    </p>
+    <p>
+        <label>
+            <input
+                id="hyp-moon-orbit-toggle"
+                type="checkbox"
+                checked
+            >
+            Moon orbit
+        </label>
+    </p>
+    <p id="hyp-moon-status">
+        MOON READY
+    </p>
+</div>
+<div id="hyp-public-notice" style="
+    position:fixed;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:200;
+    max-width:90vw;
+    padding:9px 14px;
+    background:rgba(3,15,30,.92);
+    border:1px solid #3679a0;
+    border-radius:7px;
+    color:#c8eaff;
+    font:11px Segoe UI,Arial,sans-serif;
+    text-align:center;
+    pointer-events:none;
+">
+    CORECRAFT HYPERSPACE |
+    INTERACTIVE ASTRONOMICAL VISUALIZATION |
+    SIMULATED ORBITS |
+    NOT VALIDATED REAL-TIME EPHEMERIDES
+</div>
 </body>
 </html>
