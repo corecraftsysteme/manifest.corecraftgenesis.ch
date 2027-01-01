@@ -206,7 +206,63 @@
         scroll-behavior: auto;
       }
     }
-  </style>
+  
+/* CORECRAFT HYPERSPACE NAVIGATION V1.1 */
+
+.cc-hyp-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 0;
+}
+
+.cc-hyp-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #243449;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #111b29, #090e16);
+    color: #a9c9df;
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-decoration: none;
+    transition: border-color .2s ease,
+                background .2s ease,
+                transform .2s ease;
+}
+
+.cc-hyp-nav a:hover {
+    border-color: #38bdf8;
+    background: #102235;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.cc-hyp-nav a[aria-current="page"] {
+    border-color: #34d399;
+    color: #34d399;
+    background: #0b211c;
+}
+
+.cc-hyp-nav a:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cc-hyp-nav a {
+        transition: none;
+    }
+    .cc-hyp-nav a:hover {
+        transform: none;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -222,7 +278,12 @@
         </a>
       </nav>
     </div>
-  </header>
+  
+<div class="container">
+<nav class="cc-hyp-nav" aria-label="Hyperspace Navigation"><a href="" aria-current="page">Übersicht</a><a href="portal/">Portal</a><a href="dsp/">DSP</a></nav>
+</div>
+
+</header>
 
   <main>
     <section class="hero">

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Hyperspace Portal | CoreCraft Genesis</title>
+
+<style>
+body {
+    margin: 0;
+    background: #05070a;
+    color: #f5f7fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(92%, 1040px);
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid #192331;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 24px 0;
+}
+
+nav a {
+    color: #38bdf8;
+    text-decoration: none;
+    padding: 10px 16px;
+    border: 1px solid #192331;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    border-color: #38bdf8;
+}
+
+main {
+    padding: 90px 0;
+    min-height: 70vh;
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.lead {
+    max-width: 760px;
+    color: #9aa8b9;
+}
+
+.status {
+    margin-top: 36px;
+    padding: 22px;
+    background: #090d13;
+    border-left: 3px solid #34d399;
+}
+
+footer {
+    padding: 35px 0;
+    border-top: 1px solid #192331;
+    color: #9aa8b9;
+}
+
+/* CORECRAFT HYPERSPACE NAVIGATION V1.1 */
+
+.cc-hyp-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 0;
+}
+
+.cc-hyp-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #243449;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #111b29, #090e16);
+    color: #a9c9df;
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-decoration: none;
+    transition: border-color .2s ease,
+                background .2s ease,
+                transform .2s ease;
+}
+
+.cc-hyp-nav a:hover {
+    border-color: #38bdf8;
+    background: #102235;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.cc-hyp-nav a[aria-current="page"] {
+    border-color: #34d399;
+    color: #34d399;
+    background: #0b211c;
+}
+
+.cc-hyp-nav a:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cc-hyp-nav a {
+        transition: none;
+    }
+    .cc-hyp-nav a:hover {
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav class="cc-hyp-nav" aria-label="Hyperspace Navigation"><a href="../">Übersicht</a><a href="../portal/" aria-current="page">Portal</a><a href="../dsp/">DSP</a></nav>
+</div>
+</header>
+
+<main>
+<div class="container">
+
+<h1>Hyperspace Portal</h1>
+
+<p class="lead">Portal ist ein konzeptioneller Forschungsbereich innerhalb von Hyperspace. Die öffentliche Darstellung beschränkt sich auf allgemeine Projektinformationen.</p>
+
+<div class="status">
+<strong>Entwicklungsstatus:</strong>
+Konzept- und Dokumentationsphase.
+Keine öffentliche Produktfreigabe.
+</div>
+
+</div>
+</main>
+
+<footer>
+<div class="container">
+CoreCraft Genesis · Research Systems · Hyperspace
+</div>
+</footer>
+
+</body>
+</html>
